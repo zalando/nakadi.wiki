@@ -64,7 +64,8 @@ In that case group key has to be broker id (ip or some internal Kafka client rep
 
 
 In order to implement it for consumption Kafka client has to be improved to return failed brokers.
-Short circuit criteria
+
+### Short circuit criteria
 Producer: TimeoutException, NetworkException, UnknowServerException.
 Consumer: TimeoutException, NetworkException, UnknowServerException, NoAvailableBrokersException
 
