@@ -1,1 +1,1 @@
-Welcome to the nakadi wiki!
+[Concepts](https://github.com/zalando/nakadi/wiki/Concepts)
