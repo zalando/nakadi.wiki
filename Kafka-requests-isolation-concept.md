@@ -26,9 +26,9 @@ Currently Kafka unavailability introduces higher response time to the client. Fo
 
 # Description
 
-// This section will evolve over time as the work progresses, ultimately
-// becoming the authoritative high-level description of the end result.
-// Include hyperlinks to additional documents as 
+This section will evolve over time as the work progresses, ultimately 
+becoming the authoritative high-level description of the end result.
+Include hyperlinks to additional documents as 
 
 ## Hystrix
 
