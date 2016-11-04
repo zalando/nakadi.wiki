@@ -1,3 +1,6 @@
+
+Status: Draft
+
 # Summary
 
 Avoid Nakadi complete failure due to Kafka slow nodes.
