@@ -73,7 +73,7 @@ Consumer: TimeoutException, NetworkException, UnknowServerException, NoAvailable
 
 - Messages order should be preserved.
 
-It is not possible just to wrap the existing logic in Hystrix command because current implementation sends batches in loop, gathers futures and waits for all of them are done but Hystrix command has to be succeeded/failed for each batch separately. 
+It is not possible just to wrap the existing logic in Hystrix command because the current implementation sends batches in loop, gathers futures and waits for all of them are completed but Hystrix command has to be succeeded/failed for each batch separately. 
 The solution is to put one batch sending within the command and wait for the future to be done.
 
 The method KafkaTopicRepository.syncPostBatch is changed to throw RuntimeException which is wrapped in EventPublishingException in the calling method.
