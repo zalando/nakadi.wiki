@@ -18,3 +18,27 @@ The client has to support the following mode of operation:
 - the returned version of the schema then has to be used in metadata `version` field.
 
 ## Consumption
+
+## Java
+
+In order to easy migrate and use binary format, the client can serialise pojo defined classes to Avro binary format using [Jackson extensions](https://github.com/FasterXML/jackson-dataformats-binary/tree/2.14/avro#writing-avro-data)
+
+Example: 
+
+``` Java
+public class Employee
+{
+    public String name;
+    public int age;
+    public String[] emails;
+    public Employee boss;
+}
+
+byte[] avroData = mapper.writer(schema)
+   .writeValueAsBytes(empl);
+
+Employee empl = mapper.reader(Employee.class)
+   .with(schema)
+   .readValue(avroData);
+
+```
