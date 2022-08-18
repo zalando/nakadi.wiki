@@ -29,8 +29,35 @@ The client should to support the following mode of operation:
 
 ## Java
 
-### Generating classes
+### Code generation from schema
+The approach is that the user manages only Nakadi Event Type CRD, and Apache Avro Gradle/Maven  plugin generates the POJOs during the build phase.
 
+1. User creates Avro schema using Nakadi Operator
+2. User adds Avro plugin for POJOs generation
+3. User uses POJOs or replaces the current usage (could be just a proper setting for Avro plugin to generate in special package)
+4. Nakadi client verifies the schema by the schema in the POJO
+
+#### Gradle plugin set up
+Recommend plugin is https://github.com/davidmc24/gradle-avro-plugin
+
+build.gralde:
+
+```
+...
+plugins {
+    id "com.github.davidmc24.gradle.plugin.avro" version "1.3.0"
+}
+...
+apply plugin: "com.github.davidmc24.gradle.plugin.avro-base"
+...
+
+import com.github.davidmc24.gradle.plugin.avro.GenerateAvroJavaTask
+
+def generateAvro = tasks.register("generateAvro", GenerateAvroJavaTask) {
+    source("src/main/resources/avro-schema")
+    outputDir = file("build/generated/sources")
+}
+```
 
 ### Migration to existing POJO
 In order to easy migrate and use binary format, the client can serialise pojo defined classes to Avro binary format using [Jackson extensions](https://github.com/FasterXML/jackson-dataformats-binary/tree/2.14/avro#writing-avro-data)
