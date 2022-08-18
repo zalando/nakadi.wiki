@@ -19,8 +19,20 @@ The client has to support the following mode of operation:
 
 ## Consumption
 
+For Nakadi Avro events consumption only Subscription API can be used. 
+The consumption happens over the same REST API as for JSON ([GET / POST /subscriptions/{id}/events](https://nakadi.io/manual.html#/subscriptions/subscription_id/events_get)), but in addition client has to provide Accept header: `Accept: application/avro-binary`. In response [ConsumptionBatch](https://github.com/zalando/nakadi/blob/master/core-common/src/main/resources/avro-schema/batch.consumption/batch.consumption.1.avsc) is sent.
+
+The client should to support the following mode of operation:
+- [ConsumptionBatch](https://github.com/zalando/nakadi/blob/master/core-common/src/main/resources/avro-schema/batch.consumption/batch.consumption.1.avsc) version can be upgraded when client is reconnected to Nakadi. 
+**Nakadi does not support a mechanism for notifying about the version used yet**
+- Client payload schema version can be upgraded. In order to deserialize the data, the client should always be aware of the latest schema. Possibly, downloading the latest schema version on deserialization errors (Apache Avro supports reader / writer schema for deserialization)
+
 ## Java
 
+### Generating classes
+
+
+### Migration to existing POJO
 In order to easy migrate and use binary format, the client can serialise pojo defined classes to Avro binary format using [Jackson extensions](https://github.com/FasterXML/jackson-dataformats-binary/tree/2.14/avro#writing-avro-data)
 
 Example: 
