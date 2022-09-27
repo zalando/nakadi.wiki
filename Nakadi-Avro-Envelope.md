@@ -29,13 +29,13 @@ The client should to support the following mode of operation:
 
 ## Java
 
-### Code generation from schema
-The approach is that the user manages only Nakadi Event Type CRD, and Apache Avro Gradle/Maven  plugin generates the POJOs during the build phase.
+### Code generation from schema (WIP)
+Apache Avro Gradle/Maven plugin generates the POJOs during the build phase:
 
-1. User creates Avro schema using Nakadi Operator
-2. User adds Avro plugin for POJOs generation
-3. User uses POJOs or replaces the current usage (could be just a proper setting for Avro plugin to generate in special package)
-4. Nakadi client verifies the schema by the schema in the POJO
+1. Add Nakadi plugging to generate classes
+2. Configure it for the event type and schema version
+3. User uses POJOs or replaces the current usage (could be just a proper setting for plugin to generate in the package)
+4. Nakadi client verifies the schema (using Nakadi API) by the schema in the POJO
 
 #### Gradle plugin set up
 Recommend plugin is https://github.com/davidmc24/gradle-avro-plugin
